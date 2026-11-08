@@ -2,11 +2,11 @@ package iscot.events;
 
 import iscot.enums.Areas;
 
-public class HighlevelEvent extends Event {
+public class HighLevelOrderEvent extends Event {
 
     private boolean active;
 
-    public HighlevelEvent(Areas area, boolean active) {
+    public HighLevelOrderEvent(Areas area, boolean active) {
         super(area);
         this.active = active;
     }

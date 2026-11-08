@@ -1,5 +1,5 @@
 package iscot.client;
-
+import iscot.events.AreaVentilationOrderEvent;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.io.IOException;
@@ -56,7 +56,11 @@ public class Ventilator {
 			janela.setVisible(true);
 			
 			Thread.sleep(5000);
-			ventilator.setAtivo(true);
+
+			AreaVentilationOrderEvent ordem =
+    		new AreaVentilationOrderEvent(area, true);
+
+			ventilator.setAtivo(ordem.isActive());
 
 			// TODO: receive and handle messages from server
 			
