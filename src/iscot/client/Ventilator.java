@@ -1,4 +1,5 @@
 package iscot.client;
+import iscot.enums.Areas;
 import iscot.events.AreaVentilationOrderEvent;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
@@ -37,7 +38,7 @@ public class Ventilator {
 			// TODO connect to server
 			
 			// TODO register with the server
-			Areas area=Areas.valueOf(args[2]);
+			Areas area= Areas.BedRoom;
 			
 			JFrame janela = new JFrame("Ventilador em "+area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
