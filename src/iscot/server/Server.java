@@ -10,6 +10,7 @@ public class Server {
 
 	public static synchronized int generateId() {
 		return nextId++;
+
 	}
 
 	public static void main(String[] args) throws IOException {

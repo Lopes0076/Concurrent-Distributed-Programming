@@ -15,7 +15,7 @@ import iscot.events.AreaIrrigationOrderEvent;
 public class Irrigation {
 
     public static void main(String[] args)
-        throws InterruptedException, IOException {
+        throws InterruptedException, IOException, NumberFormatException, ClassNotFoundException {
 
     if (args.length != 3) {
         System.err.println("Invalid arguments!");

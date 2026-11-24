@@ -16,7 +16,7 @@ import iscot.events.AreaTemperatureOrderEvent;
 
 public class AirConditioner {
 
-	public static void main(String[] args) throws InterruptedException, IOException {
+	public static void main(String[] args) throws InterruptedException, IOException, NumberFormatException, ClassNotFoundException {
 
 		if (args.length != 3) {
 			System.err.println("Invalid arguments!");
