@@ -6,6 +6,12 @@ import java.net.Socket;
 
 public class Server {
 
+    private static int nextId = 1;
+
+    public static synchronized int generateId() {
+        return nextId++;
+    }
+
     public static void main(String[] args) throws IOException {
         int porto = 1234;
 
