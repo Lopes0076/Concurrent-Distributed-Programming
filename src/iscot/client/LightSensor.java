@@ -1,7 +1,11 @@
 package iscot.client;
 import iscot.events.HumiditySensorEvent;
 import iscot.events.LightSensorEvent;
-
+import java.net.Socket;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import iscot.events.RegistrationEvent;
+import iscot.enums.Type;
 import java.awt.BorderLayout;
 import java.io.IOException;
 
@@ -23,15 +27,27 @@ public class LightSensor {
 	 * @throws NumberFormatException 
 	 * @throws InterruptedException 
 	 */
-	public static void main(String[] args) throws NumberFormatException, InterruptedException {
+	public static void main(String[] args) throws NumberFormatException, InterruptedException, IOException {
 		if(args.length!=3) {
 			System.err.println("Invalid arguments!");
 		}
 		else {
-			// TODO connect to the server
+			Socket socket = new Socket(args[0], Integer.parseInt(args[1]));
 
-			// TODO register with the server
-			Areas area=Areas.valueOf(args[2]);
+System.out.println("Ligado ao servidor!");
+
+Areas area = Areas.valueOf(args[2]);
+
+ObjectOutputStream out =
+    new ObjectOutputStream(socket.getOutputStream());
+
+RegistrationEvent registo =
+    new RegistrationEvent(area, Type.SENSOR);
+
+out.writeObject(registo);
+out.flush();
+
+System.out.println("Registo enviado ao servidor!");
 			
 
 			JFrame janela = new JFrame("Intensidade da luz em "+area);

@@ -30,21 +30,10 @@ public class HumiditySensor {
 		if (args.length != 3) {
 			System.err.println("Invalid arguments!");
 		} else {
-			Socket socket = new Socket(args[0], Integer.parseInt(args[1]));
-
-			System.out.println("Ligado ao servidor!");
-
 			Areas area = Areas.valueOf(args[2]);
 
-			ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
-
-			RegistrationEvent registo = new RegistrationEvent(area, Type.SENSOR);
-
-			out.writeObject(registo);
-			out.flush();
-
-			System.out.println("Registo enviado ao servidor!");
-
+			ClientConnection clientConnection = new ClientConnection(args[0], Integer.parseInt(args[1]), area, Type.SENSOR);
+			
 			JFrame janela = new JFrame("Humidade em " + area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
