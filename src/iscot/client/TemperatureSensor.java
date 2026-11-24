@@ -1,5 +1,10 @@
 package iscot.client;
 
+import java.net.Socket;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import iscot.events.RegistrationEvent;
+import iscot.enums.Type;
 import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -11,16 +16,14 @@ import iscot.events.TemperatureSensorEvent;
 public class TemperatureSensor {
 
     public static void main(String[] args)
-            throws NumberFormatException, InterruptedException {
+            throws NumberFormatException, InterruptedException, IOException {
 
         if (args.length != 3) {
             System.err.println("Invalid arguments!");
-        }
-        else {
-            // TODO connect to the server
-
-            // TODO register with the server
+        } else {
             Areas area = Areas.valueOf(args[2]);
+
+			ClientConnection clientConnection = new ClientConnection(args[0], Integer.parseInt(args[1]), area, Type.SENSOR);
 
             JFrame janela = new JFrame("Temperatura em " + area);
             janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -29,19 +32,17 @@ public class TemperatureSensor {
             painel.setLayout(new BorderLayout());
 
             SensorControl sensorControl = new SensorControl(
-                "🌡",
-                "Temperatura - " + area,
-                "°C",
-                0, 50, 1, 22,
-                valor -> {
-                    TemperatureSensorEvent evento =
-                        new TemperatureSensorEvent(area, valor);
+                    "🌡",
+                    "Temperatura - " + area,
+                    "°C",
+                    0, 50, 1, 22,
+                    valor -> {
+                        TemperatureSensorEvent evento = new TemperatureSensorEvent(area, valor);
 
-                    System.out.println("Evento: TemperatureSensorEvent");
-                    System.out.println("Área: " + evento.getArea());
-                    System.out.println("Temperatura: " + evento.getValue() + "°C");
-                }
-            );
+                        System.out.println("Evento: TemperatureSensorEvent");
+                        System.out.println("Área: " + evento.getArea());
+                        System.out.println("Temperatura: " + evento.getValue() + "°C");
+                    });
 
             painel.add(sensorControl, BorderLayout.CENTER);
             janela.setContentPane(painel);
