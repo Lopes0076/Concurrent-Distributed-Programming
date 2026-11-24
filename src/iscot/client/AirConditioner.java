@@ -1,5 +1,10 @@
 package iscot.client;
 
+import java.net.Socket;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import iscot.events.RegistrationEvent;
+import iscot.enums.Type;
 import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -11,34 +16,39 @@ import iscot.events.AreaTemperatureOrderEvent;
 
 public class AirConditioner {
 
-    public static void main(String[] args)
-            throws InterruptedException {
+	public static void main(String[] args) throws InterruptedException, IOException {
 
-        Areas area = Areas.LivingRoom;
+		if (args.length != 3) {
+			System.err.println("Invalid arguments!");
+			return;
+		}
 
-        JFrame janela = new JFrame("Ar condicionado - " + area);
-        janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		Areas area = Areas.valueOf(args[2]);
 
-        JPanel painel = new JPanel(new BorderLayout());
+		ClientConnection connection = new ClientConnection(args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR);
 
-        ACIcon ac = new ACIcon();
-        painel.add(ac, BorderLayout.CENTER);
+		JFrame janela = new JFrame("Ar condicionado - " + area);
+		janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
-        janela.setContentPane(painel);
-        janela.setSize(300, 250);
-        janela.setLocationRelativeTo(null);
-        janela.setVisible(true);
+		JPanel painel = new JPanel(new BorderLayout());
 
-        Thread.sleep(5000);
+		ACIcon ac = new ACIcon();
+		painel.add(ac, BorderLayout.CENTER);
 
-        AreaTemperatureOrderEvent ordem =
-            new AreaTemperatureOrderEvent(area, true, 22);
+		janela.setContentPane(painel);
+		janela.setSize(300, 250);
+		janela.setLocationRelativeTo(null);
+		janela.setVisible(true);
 
-        if (ordem.isActive()) {
-            ac.setTemperatura(ordem.getTargetTemperature());
-            ac.setModo(AirConditioningMode.Frio);
-        } else {
-            ac.setModo(AirConditioningMode.Desligado);
-        }
-    }
+		Thread.sleep(5000);
+
+		AreaTemperatureOrderEvent ordem = new AreaTemperatureOrderEvent(area, true, 22);
+
+		if (ordem.isActive()) {
+			ac.setTemperatura(ordem.getTargetTemperature());
+			ac.setModo(AirConditioningMode.Frio);
+		} else {
+			ac.setModo(AirConditioningMode.Desligado);
+		}
+	}
 }
