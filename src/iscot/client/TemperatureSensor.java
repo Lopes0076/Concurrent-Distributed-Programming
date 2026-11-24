@@ -16,7 +16,7 @@ import iscot.events.TemperatureSensorEvent;
 public class TemperatureSensor {
 
     public static void main(String[] args)
-            throws NumberFormatException, InterruptedException, IOException {
+            throws NumberFormatException, InterruptedException, IOException, ClassNotFoundException {
 
         if (args.length != 3) {
             System.err.println("Invalid arguments!");
