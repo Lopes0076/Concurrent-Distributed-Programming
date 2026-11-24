@@ -38,7 +38,7 @@ public class Ventilator {
 			
 			// TODO register with the server
 			Areas area= Areas.valueOf(args[2]);
-			Areas area= Areas.valueOf(args [2]);
+			
 			
 			JFrame janela = new JFrame("Ventilador em "+area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
