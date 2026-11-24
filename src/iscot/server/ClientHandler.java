@@ -7,14 +7,14 @@ import iscot.events.RegistrationEvent;
 
 public class ClientHandler extends Thread {
 
-    private Socket cliente;            // a ligação a este cliente
+    private Socket cliente;            
 
     public ClientHandler(Socket cliente) {
-        this.cliente = cliente;        // recebe o socket do Server
+        this.cliente = cliente;        
     }
 
     @Override
-    public void run() {                // é isto que corre na thread nova
+    public void run() {                
         try {
             ObjectInputStream in = new ObjectInputStream(cliente.getInputStream());
             RegistrationEvent registo = (RegistrationEvent) in.readObject();

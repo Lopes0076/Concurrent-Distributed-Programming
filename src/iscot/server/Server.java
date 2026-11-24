@@ -7,7 +7,8 @@ import java.net.Socket;
 public class Server {
 
     public static void main(String[] args) throws IOException {
-        int porto = 1234;
+        
+    	int porto = 1234;
 
         try (ServerSocket servidor = new ServerSocket(porto)) {
             System.out.println("Servidor IscoT iniciado no porto " + porto);
