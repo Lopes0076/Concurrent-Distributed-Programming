@@ -6,25 +6,25 @@ import java.net.Socket;
 
 public class Server {
 
-    private static int nextId = 1;
+	private static int nextId = 1;
 
-    public static synchronized int generateId() {
-        return nextId++;
-    }
+	public static synchronized int generateId() {
+		return nextId++;
+	}
 
-    public static void main(String[] args) throws IOException {
-        int porto = 1234;
+	public static void main(String[] args) throws IOException {
+		int porto = 1234;
 
-        try (ServerSocket servidor = new ServerSocket(porto)) {
-            System.out.println("Servidor IscoT iniciado no porto " + porto);
+		try (ServerSocket servidor = new ServerSocket(porto)) {
+			System.out.println("Servidor IscoT iniciado no porto " + porto);
 
-            while (true) {
-                Socket cliente = servidor.accept();
-                System.out.println("Cliente ligado: " + cliente.getRemoteSocketAddress());
+			while (true) {
+				Socket cliente = servidor.accept();
+				System.out.println("Cliente ligado: " + cliente.getRemoteSocketAddress());
 
-                ClientHandler clientHandler = new ClientHandler(cliente);
-                clientHandler.start();
-            }
-        }
-    }
+				ClientHandler clientHandler = new ClientHandler(cliente);
+				clientHandler.start();
+			}
+		}
+	}
 }

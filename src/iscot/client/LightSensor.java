@@ -1,4 +1,5 @@
 package iscot.client;
+
 import iscot.events.HumiditySensorEvent;
 import iscot.events.LightSensorEvent;
 import java.net.Socket;
@@ -20,60 +21,53 @@ public class LightSensor {
 
 	/**
 	 * 
-	 * @param server address and port
+	 * @param server    address and port
 	 * @param roomName: string
-	 * @throws IOException 
-	 * @throws UnknownHostException 
-	 * @throws NumberFormatException 
-	 * @throws InterruptedException 
+	 * @throws IOException
+	 * @throws UnknownHostException
+	 * @throws NumberFormatException
+	 * @throws InterruptedException
 	 */
 	public static void main(String[] args) throws NumberFormatException, InterruptedException, IOException {
-		if(args.length!=3) {
+		if (args.length != 3) {
 			System.err.println("Invalid arguments!");
-		}
-		else {
+		} else {
 			Socket socket = new Socket(args[0], Integer.parseInt(args[1]));
 
-System.out.println("Ligado ao servidor!");
+			System.out.println("Ligado ao servidor!");
 
-Areas area = Areas.valueOf(args[2]);
+			Areas area = Areas.valueOf(args[2]);
 
-ObjectOutputStream out =
-    new ObjectOutputStream(socket.getOutputStream());
+			ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
 
-RegistrationEvent registo =
-    new RegistrationEvent(area, Type.SENSOR);
+			RegistrationEvent registo = new RegistrationEvent(area, Type.SENSOR);
 
-out.writeObject(registo);
-out.flush();
+			out.writeObject(registo);
+			out.flush();
 
-System.out.println("Registo enviado ao servidor!");
-			
+			System.out.println("Registo enviado ao servidor!");
 
-			JFrame janela = new JFrame("Intensidade da luz em "+area);
+			JFrame janela = new JFrame("Intensidade da luz em " + area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
 			
-			// Criar os componentes gráficos
-			JPanel painel=new JPanel();
+			JPanel painel = new JPanel();
 			painel.setLayout(new BorderLayout());
-			SensorControl sensorControl= new SensorControl( "☀", "Intensidade da luz - "+area, "%",
-				    0, 100, 1, 50,
-				    valor -> {
-				    	LightSensorEvent evento =
-        new LightSensorEvent(area, valor);
+			SensorControl sensorControl = new SensorControl("☀", "Intensidade da luz - " + area, "%", 0, 100, 1, 50,
+					valor -> {
+						LightSensorEvent evento = new LightSensorEvent(area, valor);
 
-   		 System.out.println("Evento: LightSensorEvent");
-    	System.out.println("Área: " + evento.getArea());
-    	System.out.println("Intensidade da luz: " + evento.getValue() + "%");
-				    });
-			painel.add(sensorControl,BorderLayout.CENTER);
+						System.out.println("Evento: LightSensorEvent");
+						System.out.println("Área: " + evento.getArea());
+						System.out.println("Intensidade da luz: " + evento.getValue() + "%");
+					});
+			painel.add(sensorControl, BorderLayout.CENTER);
 			janela.setContentPane(painel);
 			janela.setLocation(600, 400);
 			janela.setMinimumSize(janela.getSize());
 			janela.pack();
 			janela.setVisible(true);
-			
+
 		}
 	}
 

@@ -10,23 +10,20 @@ import iscot.events.RegistrationEvent;
 
 public class ClientConnection {
 
-    private Socket socket;
-    private ObjectOutputStream out;
+	private Socket socket;
+	private ObjectOutputStream out;
 
-    public ClientConnection(String ip, int porto,
-                            Areas area, Type tipo)
-            throws IOException {
+	public ClientConnection(String ip, int porto, Areas area, Type tipo) throws IOException {
 
-        socket = new Socket(ip, porto);
+		socket = new Socket(ip, porto);
 
-        out = new ObjectOutputStream(socket.getOutputStream());
+		out = new ObjectOutputStream(socket.getOutputStream());
 
-        RegistrationEvent registo =
-            new RegistrationEvent(area, tipo);
+		RegistrationEvent registo = new RegistrationEvent(area, tipo);
 
-        out.writeObject(registo);
-        out.flush();
+		out.writeObject(registo);
+		out.flush();
 
-        System.out.println("Registo enviado ao servidor!");
-    }
+		System.out.println("Registo enviado ao servidor!");
+	}
 }
