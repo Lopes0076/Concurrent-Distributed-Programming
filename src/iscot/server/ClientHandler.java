@@ -37,6 +37,7 @@ public class ClientHandler extends Thread {
 			clientId = Server.generateId();
 			out.writeObject(clientId);
 			out.flush();
+			//dasdasdasd
 			
 			System.out.println("Cliente registado!");
 			System.out.println("ID do cliente: " + clientId);
