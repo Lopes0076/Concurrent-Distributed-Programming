@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
-
+import iscot.events.Event;
 import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.RegistrationEvent;
@@ -36,5 +36,14 @@ public class ClientConnection {
 		System.out.println("id: " + id);
 
 		System.out.println("Registo enviado ao servidor!");
+	}
+
+	public Event receiveEvent() throws IOException, ClassNotFoundException {
+		return (Event) in.readObject();
+	}
+
+	public synchronized void sendEvent(Event evento) throws IOException {
+		out.writeObject(evento);
+		out.flush();
 	}
 }

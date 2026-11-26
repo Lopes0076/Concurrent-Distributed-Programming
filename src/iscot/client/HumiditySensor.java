@@ -49,6 +49,12 @@ public class HumiditySensor {
 				System.out.println("Evento: HumiditySensorEvent");
 				System.out.println("Área: " + evento.getArea());
 				System.out.println("Humidade: " + evento.getValue() + "%");
+
+				try {
+					clientConnection.sendEvent(evento);
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
 			});
 			painel.add(sensorControl, BorderLayout.CENTER);
 			janela.setContentPane(painel);

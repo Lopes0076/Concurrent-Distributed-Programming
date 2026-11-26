@@ -54,12 +54,12 @@ ClientConnection connection = new ClientConnection(
 			janela.pack();
 			janela.setVisible(true);
 
-			Thread.sleep(5000);
+			while (true) {
+    AreaVentilationOrderEvent ordem =
+            (AreaVentilationOrderEvent) connection.receiveEvent();
 
-			AreaVentilationOrderEvent ordem = new AreaVentilationOrderEvent(area, true);
-
-			ventilator.setAtivo(ordem.isActive());
-
+    ventilator.setAtivo(ordem.isActive());
+}
 			// TODO: receive and handle messages from server
 
 			// TODO: for first phase: create an appropriate event hardcoded locally and

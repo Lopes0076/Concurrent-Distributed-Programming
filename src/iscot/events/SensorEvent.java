@@ -14,4 +14,9 @@ public class SensorEvent extends Event {
     public double getValue() {
         return value;
     }
+
+    @Override
+    public String toString() {
+        return "Área: " + getArea() + " | Valor: " + getValue();
+    }
 }
