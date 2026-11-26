@@ -10,37 +10,23 @@ import iscot.events.RegistrationEvent;
 import iscot.enums.Type;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-
 import iscot.client.gui.SensorControl;
 import iscot.enums.Areas;
 import iscot.events.GroundMoistureSensorEvent;
-import iscot.events.RegistrationEvent;
+
 
 public class GroundMoistureSensor {
 
     public static void main(String[] args)
-            throws NumberFormatException, InterruptedException, IOException {
+            throws NumberFormatException, InterruptedException, IOException, ClassNotFoundException {
 
         if (args.length != 3) {
             System.err.println("Invalid arguments!");
-        }
-        else {
-            Socket socket = new Socket(args[0], Integer.parseInt(args[1]));
+        } else {
+            Areas area = Areas.valueOf(args[2]);
 
-System.out.println("Ligado ao servidor!");
-
-Areas area = Areas.valueOf(args[2]);
-
-ObjectOutputStream out =
-    new ObjectOutputStream(socket.getOutputStream());
-
-RegistrationEvent registo =
-    new RegistrationEvent(area, Type.SENSOR);
-
-out.writeObject(registo);
-out.flush();
-
-System.out.println("Registo enviado ao servidor!");
+            ClientConnection clientConnection = new ClientConnection(
+                    args[0], Integer.parseInt(args[1]), area, Type.SENSOR);
 
             JFrame janela = new JFrame("Humidade do solo em " + area);
             janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -49,19 +35,23 @@ System.out.println("Registo enviado ao servidor!");
             painel.setLayout(new BorderLayout());
 
             SensorControl sensorControl = new SensorControl(
-                "🌱",
-                "Humidade do solo - " + area,
-                "%",
-                0, 100, 1, 50,
-                valor -> {
-                    GroundMoistureSensorEvent evento =
-                        new GroundMoistureSensorEvent(area, valor);
+                    "🌱",
+                    "Humidade do solo - " + area,
+                    "%",
+                    0, 100, 1, 50,
+                    valor -> {
+                        GroundMoistureSensorEvent evento = new GroundMoistureSensorEvent(area, valor);
 
-                    System.out.println("Evento: GroundMoistureSensorEvent");
-                    System.out.println("Área: " + evento.getArea());
-                    System.out.println("Humidade do solo: " + evento.getValue() + "%");
-                }
-            );
+                        System.out.println("Evento: GroundMoistureSensorEvent");
+                        System.out.println("Área: " + evento.getArea());
+                        System.out.println("Humidade do solo: " + evento.getValue() + "%");
+
+                        try {
+                            clientConnection.sendEvent(evento);
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                    });
 
             painel.add(sensorControl, BorderLayout.CENTER);
             janela.setContentPane(painel);

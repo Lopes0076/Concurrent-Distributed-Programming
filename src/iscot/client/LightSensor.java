@@ -28,29 +28,18 @@ public class LightSensor {
 	 * @throws NumberFormatException
 	 * @throws InterruptedException
 	 */
-	public static void main(String[] args) throws NumberFormatException, InterruptedException, IOException {
+	public static void main(String[] args) throws NumberFormatException, InterruptedException, IOException, ClassNotFoundException {
 		if (args.length != 3) {
 			System.err.println("Invalid arguments!");
 		} else {
-			Socket socket = new Socket(args[0], Integer.parseInt(args[1]));
-
-			System.out.println("Ligado ao servidor!");
-
 			Areas area = Areas.valueOf(args[2]);
 
-			ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
-
-			RegistrationEvent registo = new RegistrationEvent(area, Type.SENSOR);
-
-			out.writeObject(registo);
-			out.flush();
-
-			System.out.println("Registo enviado ao servidor!");
+			ClientConnection clientConnection = new ClientConnection(
+					args[0], Integer.parseInt(args[1]), area, Type.SENSOR);
 
 			JFrame janela = new JFrame("Intensidade da luz em " + area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
-			
 			JPanel painel = new JPanel();
 			painel.setLayout(new BorderLayout());
 			SensorControl sensorControl = new SensorControl("☀", "Intensidade da luz - " + area, "%", 0, 100, 1, 50,
@@ -60,6 +49,12 @@ public class LightSensor {
 						System.out.println("Evento: LightSensorEvent");
 						System.out.println("Área: " + evento.getArea());
 						System.out.println("Intensidade da luz: " + evento.getValue() + "%");
+
+						try {
+							clientConnection.sendEvent(evento);
+						} catch (IOException e) {
+							e.printStackTrace();
+						}
 					});
 			painel.add(sensorControl, BorderLayout.CENTER);
 			janela.setContentPane(painel);

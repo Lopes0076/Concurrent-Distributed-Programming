@@ -49,6 +49,7 @@ public class Server {
 
 	public static synchronized void addClient(ClientHandler cliente) {
 		clientes.add(cliente);
+		System.out.println("Número de clientes registados: " + clientes);
 	}
 
 	public static synchronized void removeClient(ClientHandler cliente) {

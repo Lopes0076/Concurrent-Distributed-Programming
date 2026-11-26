@@ -23,7 +23,8 @@ public class TemperatureSensor {
         } else {
             Areas area = Areas.valueOf(args[2]);
 
-			ClientConnection clientConnection = new ClientConnection(args[0], Integer.parseInt(args[1]), area, Type.SENSOR);
+            ClientConnection clientConnection = new ClientConnection(args[0], Integer.parseInt(args[1]), area,
+                    Type.SENSOR);
 
             JFrame janela = new JFrame("Temperatura em " + area);
             janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -42,6 +43,12 @@ public class TemperatureSensor {
                         System.out.println("Evento: TemperatureSensorEvent");
                         System.out.println("Área: " + evento.getArea());
                         System.out.println("Temperatura: " + evento.getValue() + "°C");
+
+                        try {
+                            clientConnection.sendEvent(evento);
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
                     });
 
             painel.add(sensorControl, BorderLayout.CENTER);
