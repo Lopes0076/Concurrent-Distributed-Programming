@@ -28,15 +28,16 @@ public class ClientHandler extends Thread {
 			in = new ObjectInputStream(cliente.getInputStream());
 			RegistrationEvent registo = (RegistrationEvent) in.readObject();
 
-//			if (registo.getType() == Type.DWC) {
-//
-//				System.out.println("Tipo de cliente inválido!");
-//				return;
-//			}
+			if (registo.getType() != Type.SENSOR && registo.getType()!= Type.ACTUATOR && registo.getType() != Type.DECIDER) {
+
+				System.out.println("Tipo de cliente inválido!");
+				return;
+			}
 
 			clientId = Server.generateId();
 			out.writeObject(clientId);
 			out.flush();
+			//dasdasdasd
 			
 			System.out.println("Cliente registado!");
 			System.out.println("ID do cliente: " + clientId);
