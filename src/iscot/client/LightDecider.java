@@ -1,7 +1,8 @@
 package iscot.client;
 
 import java.io.IOException;
-
+import java.util.List;
+import iscot.enums.TopicType;
 import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.LightSensorEvent;
@@ -22,7 +23,7 @@ public class LightDecider {
         Areas area = Areas.valueOf(args[2]);
 
         ClientConnection connection = new ClientConnection(
-            args[0], Integer.parseInt(args[1]), area, Type.DECIDER);
+            args[0], Integer.parseInt(args[1]), area, Type.DECIDER, List.of(TopicType.LIGHT));
 
         while (true) {
             LightSensorEvent evento =

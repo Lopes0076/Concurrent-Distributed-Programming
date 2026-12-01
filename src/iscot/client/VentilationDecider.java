@@ -1,5 +1,7 @@
 package iscot.client;
 
+import java.util.List;
+import iscot.enums.TopicType;
 import java.io.IOException;
 import iscot.enums.Areas;
 import iscot.enums.Type;
@@ -22,7 +24,7 @@ public class VentilationDecider {
 
         ClientConnection connection = new ClientConnection(
                 args[0], Integer.parseInt(args[1]),
-                area, Type.DECIDER);
+                area, Type.DECIDER, List.of(TopicType.HUMIDITY));
 
         while (true) {
 

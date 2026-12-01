@@ -1,5 +1,7 @@
 package iscot.client;
 
+import java.util.List;
+import iscot.enums.TopicType;
 import iscot.events.AreaVentilationOrderEvent;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
@@ -37,8 +39,8 @@ public class Ventilator {
 		} else {
 			Areas area = Areas.valueOf(args[2]);
 
-ClientConnection connection = new ClientConnection(
-    args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR);
+			ClientConnection connection = new ClientConnection(
+					args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR, List.of(TopicType.VENTILATION_ORDER));
 
 			JFrame janela = new JFrame("Ventilador em " + area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -55,11 +57,10 @@ ClientConnection connection = new ClientConnection(
 			janela.setVisible(true);
 
 			while (true) {
-    AreaVentilationOrderEvent ordem =
-            (AreaVentilationOrderEvent) connection.receiveEvent();
+				AreaVentilationOrderEvent ordem = (AreaVentilationOrderEvent) connection.receiveEvent();
 
-    ventilator.setAtivo(ordem.isActive());
-}
+				ventilator.setAtivo(ordem.isActive());
+			}
 			// TODO: receive and handle messages from server
 
 			// TODO: for first phase: create an appropriate event hardcoded locally and

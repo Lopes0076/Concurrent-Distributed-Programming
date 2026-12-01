@@ -1,5 +1,7 @@
 package iscot.client;
 
+import java.util.List;
+import iscot.enums.TopicType;
 import java.awt.BorderLayout;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
@@ -26,7 +28,7 @@ public class GroundMoistureSensor {
             Areas area = Areas.valueOf(args[2]);
 
             ClientConnection clientConnection = new ClientConnection(
-                    args[0], Integer.parseInt(args[1]), area, Type.SENSOR);
+                    args[0], Integer.parseInt(args[1]), area, Type.SENSOR, List.of());
 
             JFrame janela = new JFrame("Humidade do solo em " + area);
             janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

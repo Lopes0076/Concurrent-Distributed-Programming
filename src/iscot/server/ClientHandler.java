@@ -1,5 +1,6 @@
 package iscot.server;
 
+import iscot.enums.TopicType;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -52,6 +53,13 @@ public class ClientHandler extends Thread {
             area = registo.getArea();
 
             Server.addClient(this);
+
+            for (TopicType tipoTopico : registo.getSubscricoes()) {
+
+                Topic topico = Server.getTopic(area, tipoTopico);
+
+                topico.adicionarSubscritor(this);
+            }
 
             while (true) {
                 Event evento = (Event) in.readObject();

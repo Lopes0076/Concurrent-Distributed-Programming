@@ -1,5 +1,7 @@
 package iscot.client;
 
+import java.util.List;
+import iscot.enums.TopicType;
 import java.net.Socket;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
@@ -26,7 +28,7 @@ public class Irrigation {
         Areas area = Areas.valueOf(args[2]);
 
         ClientConnection connection = new ClientConnection(
-                args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR);
+                args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR, List.of(TopicType.IRRIGATION_ORDER));
         JFrame janela = new JFrame("Rega - " + area);
         janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 

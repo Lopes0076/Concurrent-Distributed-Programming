@@ -1,5 +1,7 @@
 package iscot.client;
 
+import java.util.List;
+import iscot.enums.TopicType;
 import java.net.Socket;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
@@ -24,7 +26,7 @@ public class TemperatureSensor {
             Areas area = Areas.valueOf(args[2]);
 
             ClientConnection clientConnection = new ClientConnection(args[0], Integer.parseInt(args[1]), area,
-                    Type.SENSOR);
+                    Type.SENSOR, List.of());
 
             JFrame janela = new JFrame("Temperatura em " + area);
             janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

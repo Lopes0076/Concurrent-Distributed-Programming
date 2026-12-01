@@ -1,5 +1,7 @@
 package iscot.server;
 
+import iscot.enums.Areas;
+import iscot.enums.TopicType;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -19,6 +21,7 @@ public class Server {
 	private static int nextId = 1;
 	ServerSocket servidor = null;
 	private static final List<ClientHandler> clientes = new ArrayList<>();
+	private static final List<Topic> topicos = new ArrayList<>();
 
 	public static synchronized int generateId() {
 		return nextId++;
@@ -49,12 +52,16 @@ public class Server {
 
 	public static synchronized void addClient(ClientHandler cliente) {
 		clientes.add(cliente);
-		System.out.println("Número de clientes registados: " + clientes);
+		System.out.println("Clientes registados: " + clientes);
 	}
 
 	public static synchronized void removeClient(ClientHandler cliente) {
-		clientes.remove(cliente);
-	}
+    clientes.remove(cliente);
+
+    for (Topic topico : topicos) {
+        topico.removerSubscritor(cliente);
+    }
+}
 
 	public static synchronized void encaminharEvento(Event evento)
         throws IOException {
@@ -75,5 +82,19 @@ public class Server {
             }
         }
     }
+}
+
+public static synchronized Topic getTopic(Areas area, TopicType tipo) {
+
+    for (Topic topico : topicos) {
+        if (topico.getArea() == area && topico.getTipo() == tipo) {
+            return topico;
+        }
+    }
+
+    Topic novoTopico = new Topic(area, tipo);
+    topicos.add(novoTopico);
+
+    return novoTopico;
 }
 }

@@ -1,0 +1,14 @@
+package iscot.enums;
+
+public enum TopicType {
+
+    LIGHT,
+    HUMIDITY,
+    TEMPERATURE,
+    GROUND_MOISTURE,
+
+    LIGHTING_ORDER,
+    VENTILATION_ORDER,
+    TEMPERATURE_ORDER,
+    IRRIGATION_ORDER
+}

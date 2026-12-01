@@ -1,5 +1,7 @@
 package iscot.client;
 
+import java.util.List;
+import iscot.enums.TopicType;
 import iscot.events.HumiditySensorEvent;
 import java.awt.BorderLayout;
 import java.io.IOException;
@@ -35,7 +37,7 @@ public class HumiditySensor {
 			Areas area = Areas.valueOf(args[2]);
 
 			ClientConnection clientConnection = new ClientConnection(args[0], Integer.parseInt(args[1]), area,
-					Type.SENSOR);
+					Type.SENSOR, List.of());
 
 			JFrame janela = new JFrame("Humidade em " + area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

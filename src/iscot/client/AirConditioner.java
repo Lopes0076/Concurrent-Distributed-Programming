@@ -1,5 +1,7 @@
 package iscot.client;
 
+import java.util.List;
+import iscot.enums.TopicType;
 import java.net.Socket;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
@@ -8,7 +10,8 @@ import iscot.enums.Type;
 import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-
+import iscot.events.Event;
+import iscot.events.AreaVentilationOrderEvent;
 import iscot.client.gui.ACIcon;
 import iscot.enums.Areas;
 import iscot.enums.AirConditioningMode;
@@ -16,7 +19,8 @@ import iscot.events.AreaTemperatureOrderEvent;
 
 public class AirConditioner {
 
-	public static void main(String[] args) throws InterruptedException, IOException, NumberFormatException, ClassNotFoundException {
+	public static void main(String[] args)
+			throws InterruptedException, IOException, NumberFormatException, ClassNotFoundException {
 
 		if (args.length != 3) {
 			System.err.println("Invalid arguments!");
@@ -25,7 +29,9 @@ public class AirConditioner {
 
 		Areas area = Areas.valueOf(args[2]);
 
-		ClientConnection connection = new ClientConnection(args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR);
+		ClientConnection connection = new ClientConnection(
+				args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR,
+				List.of(TopicType.TEMPERATURE_ORDER, TopicType.VENTILATION_ORDER));
 
 		JFrame janela = new JFrame("Ar condicionado - " + area);
 		janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -40,15 +46,37 @@ public class AirConditioner {
 		janela.setLocationRelativeTo(null);
 		janela.setVisible(true);
 
-		Thread.sleep(5000);
+		AirConditioningMode modoTemperatura = AirConditioningMode.Desligado;
+		boolean precisaVentilar = false;
 
-		AreaTemperatureOrderEvent ordem = new AreaTemperatureOrderEvent(area, true, 22);
+		while (true) {
 
-		if (ordem.isActive()) {
-			ac.setTemperatura(ordem.getTargetTemperature());
-			ac.setModo(AirConditioningMode.Frio);
-		} else {
-			ac.setModo(AirConditioningMode.Desligado);
+			Event evento = connection.receiveEvent();
+
+			if (evento instanceof AreaTemperatureOrderEvent) {
+
+				AreaTemperatureOrderEvent ordem = (AreaTemperatureOrderEvent) evento;
+
+				modoTemperatura = ordem.getModo();
+
+				if (ordem.isActive()) {
+					ac.setTemperatura(ordem.getTargetTemperature());
+				}
+
+			} else if (evento instanceof AreaVentilationOrderEvent) {
+
+				AreaVentilationOrderEvent ordem = (AreaVentilationOrderEvent) evento;
+
+				precisaVentilar = ordem.isActive();
+			}
+
+			if (modoTemperatura != AirConditioningMode.Desligado) {
+				ac.setModo(modoTemperatura);
+			} else if (precisaVentilar) {
+				ac.setModo(AirConditioningMode.Ventilação);
+			} else {
+				ac.setModo(AirConditioningMode.Desligado);
+			}
 		}
 	}
 }

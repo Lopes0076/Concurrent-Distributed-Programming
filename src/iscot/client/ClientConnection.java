@@ -8,6 +8,8 @@ import iscot.events.Event;
 import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.RegistrationEvent;
+import java.util.List;
+import iscot.enums.TopicType;
 
 public class ClientConnection {
 
@@ -20,7 +22,7 @@ public class ClientConnection {
 		return id;
 	}
 
-	public ClientConnection(String ip, int porto, Areas area, Type tipo) throws IOException, ClassNotFoundException {
+	public ClientConnection(String ip, int porto, Areas area, Type tipo, List<TopicType> subscricoes) throws IOException, ClassNotFoundException {
 
 		socket = new Socket(ip, porto);
 
@@ -28,7 +30,7 @@ public class ClientConnection {
 		out.flush();
 		in = new ObjectInputStream(socket.getInputStream());
 
-		RegistrationEvent registo = new RegistrationEvent(area, tipo);
+		RegistrationEvent registo = new RegistrationEvent(area, tipo, subscricoes);
 
 		out.writeObject(registo);
 		out.flush();
