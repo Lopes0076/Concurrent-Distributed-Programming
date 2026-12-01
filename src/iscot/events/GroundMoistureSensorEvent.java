@@ -1,10 +1,16 @@
 package iscot.events;
 
+import iscot.enums.TopicType;
 import iscot.enums.Areas;
 
 public class GroundMoistureSensorEvent extends SensorEvent {
 
     public GroundMoistureSensorEvent(Areas area, double value) {
         super(area, value);
+    }
+
+    @Override
+    public TopicType getTopicType() {
+        return TopicType.GROUND_MOISTURE;
     }
 }

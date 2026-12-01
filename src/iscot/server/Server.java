@@ -56,45 +56,44 @@ public class Server {
 	}
 
 	public static synchronized void removeClient(ClientHandler cliente) {
-    clientes.remove(cliente);
+		clientes.remove(cliente);
 
-    for (Topic topico : topicos) {
-        topico.removerSubscritor(cliente);
-    }
-}
+		for (Topic topico : topicos) {
+			topico.removerSubscritor(cliente);
+		}
+	}
 
-	public static synchronized void encaminharEvento(Event evento)
-        throws IOException {
+	public static void encaminharEvento(Event evento)
+			throws IOException {
 
-    for (ClientHandler cliente : clientes) {
+		TopicType tipo;
 
-        if (cliente.getArea() == evento.getArea()) {
+		if (evento instanceof SensorEvent) {
+			tipo = ((SensorEvent) evento).getTopicType();
 
-            if (evento instanceof SensorEvent
-                    && cliente.getType() == Type.DECIDER) {
+		} else if (evento instanceof HighLevelOrderEvent) {
+			tipo = ((HighLevelOrderEvent) evento).getTopicType();
 
-                cliente.sendEvent(evento);
+		} else {
+			return;
+		}
 
-            } else if (evento instanceof HighLevelOrderEvent
-                    && cliente.getType() == Type.ACTUATOR) {
+		Topic topico = getTopic(evento.getArea(), tipo);
 
-                cliente.sendEvent(evento);
-            }
-        }
-    }
-}
+		topico.publicar(evento);
+	}
 
-public static synchronized Topic getTopic(Areas area, TopicType tipo) {
+	public static synchronized Topic getTopic(Areas area, TopicType tipo) {
 
-    for (Topic topico : topicos) {
-        if (topico.getArea() == area && topico.getTipo() == tipo) {
-            return topico;
-        }
-    }
+		for (Topic topico : topicos) {
+			if (topico.getArea() == area && topico.getTipo() == tipo) {
+				return topico;
+			}
+		}
 
-    Topic novoTopico = new Topic(area, tipo);
-    topicos.add(novoTopico);
+		Topic novoTopico = new Topic(area, tipo);
+		topicos.add(novoTopico);
 
-    return novoTopico;
-}
+		return novoTopico;
+	}
 }

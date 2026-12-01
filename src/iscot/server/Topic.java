@@ -2,7 +2,8 @@ package iscot.server;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import iscot.events.Event;
+import java.io.IOException;
 import iscot.enums.Areas;
 import iscot.enums.TopicType;
 
@@ -37,4 +38,11 @@ public class Topic {
     public synchronized void removerSubscritor(ClientHandler cliente) {
         subscritores.remove(cliente);
     }
+
+    public synchronized void publicar(Event evento) throws IOException {
+
+    for (ClientHandler cliente : subscritores) {
+        cliente.sendEvent(evento);
+    }
+}
 }

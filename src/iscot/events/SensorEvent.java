@@ -1,8 +1,10 @@
 package iscot.events;
 
+import iscot.enums.TopicType;
 import iscot.enums.Areas;
+import iscot.enums.TopicType;
 
-public class SensorEvent extends Event {
+public abstract class SensorEvent extends Event {
 
     private double value;
 
@@ -19,4 +21,6 @@ public class SensorEvent extends Event {
     public String toString() {
         return "Área: " + getArea() + " | Valor: " + getValue();
     }
+
+    public abstract TopicType getTopicType();
 }

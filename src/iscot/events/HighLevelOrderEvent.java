@@ -1,8 +1,10 @@
 package iscot.events;
 
+import iscot.enums.TopicType;
 import iscot.enums.Areas;
+import iscot.enums.TopicType;
 
-public class HighLevelOrderEvent extends Event {
+public abstract class HighLevelOrderEvent extends Event {
 
     private boolean active;
 
@@ -14,4 +16,6 @@ public class HighLevelOrderEvent extends Event {
     public boolean isActive() {
         return active;
     }
+
+    public abstract TopicType getTopicType();
 }
