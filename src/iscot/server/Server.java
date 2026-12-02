@@ -94,6 +94,8 @@ public class Server {
 		Topic novoTopico = new Topic(area, tipo);
 		topicos.add(novoTopico);
 
+		novoTopico.start();
+
 		return novoTopico;
 	}
 }

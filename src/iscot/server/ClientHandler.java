@@ -1,5 +1,7 @@
 package iscot.server;
 
+import java.util.Queue;
+import java.util.LinkedList;
 import iscot.enums.TopicType;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -59,6 +61,10 @@ public class ClientHandler extends Thread {
                 Topic topico = Server.getTopic(area, tipoTopico);
 
                 topico.adicionarSubscritor(this);
+
+                CHSThread sender = new CHSThread(this, topico);
+
+                sender.start();
             }
 
             while (true) {

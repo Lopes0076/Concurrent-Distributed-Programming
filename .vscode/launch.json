@@ -1,0 +1,58 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Server",
+            "request": "launch",
+            "mainClass": "iscot.server.Server"
+        },
+        {
+            "type": "java",
+            "name": "LightSensor",
+            "request": "launch",
+            "mainClass": "iscot.client.LightSensor",
+            "args": "localhost 1234 LivingRoom"
+        },
+        {
+            "type": "java",
+            "name": "LightDecider",
+            "request": "launch",
+            "mainClass": "iscot.client.LightDecider",
+            "args": "localhost 1234 LivingRoom"
+        },
+        {
+            "type": "java",
+            "name": "Light 1",
+            "request": "launch",
+            "mainClass": "iscot.client.Light",
+            "args": "localhost 1234 LivingRoom"
+        },
+        {
+            "type": "java",
+            "name": "Light 2",
+            "request": "launch",
+            "mainClass": "iscot.client.Light",
+            "args": "localhost 1234 LivingRoom"
+        },
+        {
+            "type": "java",
+            "name": "Light 3",
+            "request": "launch",
+            "mainClass": "iscot.client.Light",
+            "args": "localhost 1234 LivingRoom"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Teste das 3 lampadas",
+            "configurations": [
+                "LightSensor",
+                "LightDecider",
+                "Light 1",
+                "Light 2",
+                "Light 3"
+            ]
+        }
+    ]
+}

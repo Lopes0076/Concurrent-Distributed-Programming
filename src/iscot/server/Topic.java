@@ -9,19 +9,40 @@ import java.io.IOException;
 import iscot.enums.Areas;
 import iscot.enums.TopicType;
 
-public class Topic {
+public class Topic extends Thread {
 
     private Areas area;
     private TopicType tipo;
 
     private List<ClientHandler> subscritores = new ArrayList<>();
     private Queue<Event> eventos = new LinkedList<>();
-    private List<ClientHandler> clientesQueConsumiram = new ArrayList<>();
+    private List<ClientHandler> clientesPendentes = new ArrayList<>();
     private ModifiedCountdownLatch latch;
+    private boolean consumoIniciado = false;
 
     public Topic(Areas area, TopicType tipo) {
         this.area = area;
         this.tipo = tipo;
+    }
+
+    @Override
+    public void run() {
+
+        try {
+            while (true) {
+
+                aguardarEvento();
+
+                iniciarConsumo();
+
+                aguardarConsumo(5000);
+
+                removerEvento();
+            }
+
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 
     public Areas getArea() {
@@ -54,28 +75,52 @@ public class Topic {
     public synchronized Event consultarEvento(ClientHandler cliente)
             throws InterruptedException {
 
-        while (eventos.isEmpty() || clientesQueConsumiram.contains(cliente)) {
+        while (eventos.isEmpty() || !consumoIniciado
+                || !clientesPendentes.contains(cliente)) {
+
             wait();
         }
 
-        clientesQueConsumiram.add(cliente);
+        clientesPendentes.remove(cliente);
+
+        latch.countdown();
 
         return eventos.peek();
     }
 
     public synchronized void removerEvento() {
+
         eventos.poll();
-        clientesQueConsumiram.clear();
+
+        clientesPendentes.clear();
+
+        consumoIniciado = false;
+
         notifyAll();
     }
 
     public synchronized void iniciarConsumo() {
-        latch = new ModifiedCountdownLatch(subscritores.size());
+
+        clientesPendentes = new ArrayList<>(subscritores);
+
+        latch = new ModifiedCountdownLatch(clientesPendentes.size());
+
+        consumoIniciado = true;
+
+        notifyAll();
     }
 
     public void aguardarConsumo(int waitPeriod)
-        throws InterruptedException {
+            throws InterruptedException {
 
-    latch.await(waitPeriod);
-}
+        latch.await(waitPeriod);
+    }
+
+    public synchronized void aguardarEvento()
+            throws InterruptedException {
+
+        while (eventos.isEmpty()) {
+            wait();
+        }
+    }
 }
