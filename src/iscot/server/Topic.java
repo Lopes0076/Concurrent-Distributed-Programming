@@ -63,6 +63,10 @@ public class Topic extends Thread {
 
     public synchronized void removerSubscritor(ClientHandler cliente) {
         subscritores.remove(cliente);
+
+        clientesPendentes.remove(cliente);
+
+        notifyAll();
     }
 
     public synchronized void publicar(Event evento) throws IOException {
@@ -77,6 +81,10 @@ public class Topic extends Thread {
 
         while (eventos.isEmpty() || !consumoIniciado
                 || !clientesPendentes.contains(cliente)) {
+
+            if (!subscritores.contains(cliente)) {
+                return null;
+            }
 
             wait();
         }

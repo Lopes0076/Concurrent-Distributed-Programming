@@ -21,6 +21,10 @@ public class CHSThread extends Thread {
 
                 Event evento = topico.consultarEvento(cliente);
 
+                if (evento == null) {
+                    break;
+                }
+
                 cliente.sendEvent(evento);
             }
 
