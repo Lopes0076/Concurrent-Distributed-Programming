@@ -58,7 +58,7 @@ public class ClientHandler extends Thread {
 
             for (TopicType tipoTopico : registo.getSubscricoes()) {
 
-                Topic topico = Server.getTopic(area, tipoTopico);
+                Topic topico = MessageBroker.getTopic(area, tipoTopico);
 
                 topico.adicionarSubscritor(this);
 
@@ -70,10 +70,10 @@ public class ClientHandler extends Thread {
             while (true) {
                 Event evento = (Event) in.readObject();
                 System.out.println("Evento recebido: " + evento);
-                Server.encaminharEvento(evento);
+                MessageBroker.encaminharEvento(evento);
             }
 
-        } catch (IOException | ClassNotFoundException e) {
+        } catch (IOException | ClassNotFoundException | InterruptedException e) {
             e.printStackTrace();
         } finally {
             try {

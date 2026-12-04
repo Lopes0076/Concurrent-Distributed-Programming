@@ -9,7 +9,7 @@ import java.io.IOException;
 import iscot.enums.Areas;
 import iscot.enums.TopicType;
 
-public class Topic extends Thread {
+public class Topic {
 
     private Areas area;
     private TopicType tipo;
@@ -23,26 +23,6 @@ public class Topic extends Thread {
     public Topic(Areas area, TopicType tipo) {
         this.area = area;
         this.tipo = tipo;
-    }
-
-    @Override
-    public void run() {
-
-        try {
-            while (true) {
-
-                aguardarEvento();
-
-                iniciarConsumo();
-
-                aguardarConsumo(5000);
-
-                removerEvento();
-            }
-
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
     }
 
     public Areas getArea() {
@@ -69,11 +49,23 @@ public class Topic extends Thread {
         notifyAll();
     }
 
-    public synchronized void publicar(Event evento) throws IOException {
+    public void publicar(Event evento)
+            throws InterruptedException {
 
-        eventos.add(evento);
-        notifyAll();
+        synchronized (this) {
 
+            eventos.add(evento);
+
+            while (consumoIniciado || eventos.peek() != evento) {
+                wait();
+            }
+
+            iniciarConsumo();
+        }
+
+        aguardarConsumo(5000);
+
+        removerEvento();
     }
 
     public synchronized Event consultarEvento(ClientHandler cliente)
@@ -124,11 +116,4 @@ public class Topic extends Thread {
         latch.await(waitPeriod);
     }
 
-    public synchronized void aguardarEvento()
-            throws InterruptedException {
-
-        while (eventos.isEmpty()) {
-            wait();
-        }
-    }
 }
