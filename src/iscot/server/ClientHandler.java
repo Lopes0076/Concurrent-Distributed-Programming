@@ -84,6 +84,8 @@ public class ClientHandler extends Thread {
         } finally {
             try {
                 Server.removeClient(this);
+
+                 System.out.println("Cliente desligado: " + clientId);
                 cliente.close();
             } catch (IOException e) {
                 e.printStackTrace();

@@ -12,9 +12,11 @@ import java.net.Socket;
 import java.net.UnknownHostException;
 
 import javax.swing.BorderFactory;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import iscot.events.RegistrationEvent;
+import iscot.client.gui.Historico;
 import iscot.client.gui.LightIcon;
 import iscot.client.gui.VentilatorIcon;
 import iscot.enums.Areas;
@@ -50,6 +52,15 @@ public class Ventilator {
 			painel.setLayout(new BorderLayout());
 			VentilatorIcon ventilator = new VentilatorIcon();
 			painel.add(ventilator, BorderLayout.CENTER);
+
+			Historico historico = new Historico("Histórico - Ventilador - " + area);
+
+			JButton botaoHistorico = new JButton("Histórico");
+
+			botaoHistorico.addActionListener(e -> historico.setVisible(true));
+
+			painel.add(botaoHistorico, BorderLayout.SOUTH);
+
 			janela.setContentPane(painel);
 			janela.setLocation(600, 400);
 			janela.setMinimumSize(janela.getSize());
@@ -59,12 +70,17 @@ public class Ventilator {
 			while (true) {
 				AreaVentilationOrderEvent ordem = (AreaVentilationOrderEvent) connection.receiveEvent();
 
-				ventilator.setAtivo(ordem.isActive());
-			}
-			// TODO: receive and handle messages from server
+				if (ventilator.isLigado() != ordem.isActive()) {
 
-			// TODO: for first phase: create an appropriate event hardcoded locally and
-			// change the GUI accordingly
+					ventilator.setAtivo(ordem.isActive());
+
+					if (ordem.isActive()) {
+						historico.adicionarAcao("Ventilador ligado");
+					} else {
+						historico.adicionarAcao("Ventilador desligado");
+					}
+				}
+			}
 		}
 	}
 }

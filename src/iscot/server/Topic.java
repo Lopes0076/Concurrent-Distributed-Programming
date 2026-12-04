@@ -59,14 +59,17 @@ public class Topic {
             while (consumoIniciado || eventos.peek() != evento) {
                 wait();
             }
-            
 
             iniciarConsumo();
         }
 
         MessageBroker.notificarEvento();
 
+        System.out.println("A aguardar consumo: " + tipo);
+
         aguardarConsumo(5000);
+
+        System.out.println("Consumo terminado: " + tipo);
 
         removerEvento();
     }
@@ -86,6 +89,9 @@ public class Topic {
 
         clientesPendentes.remove(cliente);
 
+        System.out.println("Evento consultado: " + tipo
+    + " | Clientes pendentes: " + clientesPendentes.size());
+
         latch.countdown();
 
         return eventos.peek();
@@ -101,6 +107,9 @@ public class Topic {
 
         clientesPendentes.remove(cliente);
 
+        System.out.println("Evento consultado: " + tipo
+    + " | Clientes pendentes: " + clientesPendentes.size());
+    
         latch.countdown();
 
         return eventos.peek();
