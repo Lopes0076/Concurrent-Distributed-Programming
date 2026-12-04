@@ -59,9 +59,12 @@ public class Topic {
             while (consumoIniciado || eventos.peek() != evento) {
                 wait();
             }
+            
 
             iniciarConsumo();
         }
+
+        MessageBroker.notificarEvento();
 
         aguardarConsumo(5000);
 
@@ -79,6 +82,21 @@ public class Topic {
             }
 
             wait();
+        }
+
+        clientesPendentes.remove(cliente);
+
+        latch.countdown();
+
+        return eventos.peek();
+    }
+
+    public synchronized Event tryConsultarEvento(ClientHandler cliente) {
+
+        if (eventos.isEmpty() || !consumoIniciado
+                || !clientesPendentes.contains(cliente)) {
+
+            return null;
         }
 
         clientesPendentes.remove(cliente);

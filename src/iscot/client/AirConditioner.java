@@ -77,6 +77,8 @@ public class AirConditioner {
 			} else {
 				ac.setModo(AirConditioningMode.Desligado);
 			}
+
+			System.out.println("Modo atual: " + ac.getModo());
 		}
 	}
 }

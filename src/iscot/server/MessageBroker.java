@@ -54,4 +54,26 @@ public class MessageBroker {
             topico.removerSubscritor(cliente);
         }
     }
+
+    public static synchronized Event checkEvento(ClientHandler cliente)
+            throws InterruptedException {
+
+        while (true) {
+
+            for (Topic topico : topicos) {
+
+                Event evento = topico.tryConsultarEvento(cliente);
+
+                if (evento != null) {
+                    return evento;
+                }
+            }
+
+            MessageBroker.class.wait();
+        }
+    }
+
+    public static synchronized void notificarEvento() {
+        MessageBroker.class.notifyAll();
+    }
 }

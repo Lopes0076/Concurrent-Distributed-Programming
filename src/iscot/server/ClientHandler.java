@@ -61,16 +61,22 @@ public class ClientHandler extends Thread {
                 Topic topico = MessageBroker.getTopic(area, tipoTopico);
 
                 topico.adicionarSubscritor(this);
-
-                CHSThread sender = new CHSThread(this, topico);
-
-                sender.start();
             }
 
-            while (true) {
-                Event evento = (Event) in.readObject();
-                System.out.println("Evento recebido: " + evento);
-                MessageBroker.encaminharEvento(evento);
+            if (tipo == Type.SENSOR) {
+
+                tratarSensor();
+
+            } else if (tipo == Type.DECIDER) {
+
+                Topic topico = MessageBroker.getTopic(
+                        area, registo.getSubscricoes().get(0));
+
+                tratarDecisor(topico);
+
+            } else if (tipo == Type.ACTUATOR) {
+
+                tratarAtuador();
             }
 
         } catch (IOException | ClassNotFoundException | InterruptedException e) {
@@ -96,5 +102,46 @@ public class ClientHandler extends Thread {
     public synchronized void sendEvent(Event evento) throws IOException {
         out.writeObject(evento);
         out.flush();
+    }
+
+    private void tratarSensor()
+            throws IOException, ClassNotFoundException,
+            InterruptedException {
+
+        while (true) {
+            Event evento = (Event) in.readObject();
+
+            MessageBroker.encaminharEvento(evento);
+        }
+    }
+
+    private void tratarDecisor(Topic topico)
+            throws IOException, ClassNotFoundException,
+            InterruptedException {
+
+        while (true) {
+
+            Event evento = topico.consultarEvento(this);
+
+            if (evento == null) {
+                break;
+            }
+
+            sendEvent(evento);
+
+            Event ordem = (Event) in.readObject();
+
+            MessageBroker.encaminharEvento(ordem);
+        }
+    }
+
+    private void tratarAtuador()
+            throws IOException, InterruptedException {
+
+        while (true) {
+            Event evento = MessageBroker.checkEvento(this);
+
+            sendEvent(evento);
+        }
     }
 }
