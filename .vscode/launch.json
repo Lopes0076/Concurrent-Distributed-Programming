@@ -48,7 +48,7 @@
             "request": "launch",
             "mainClass": "iscot.client.Light",
             "args": "localhost 1234 LivingRoom"
-        }
+        },
 
         {
             "type": "java",
