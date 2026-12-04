@@ -8,11 +8,14 @@ import java.io.ObjectOutputStream;
 import iscot.events.RegistrationEvent;
 import iscot.enums.Type;
 import java.awt.BorderLayout;
+
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import iscot.events.Event;
 import iscot.events.AreaVentilationOrderEvent;
 import iscot.client.gui.ACIcon;
+import iscot.client.gui.Historico;
 import iscot.enums.Areas;
 import iscot.enums.AirConditioningMode;
 import iscot.events.AreaTemperatureOrderEvent;
@@ -40,6 +43,13 @@ public class AirConditioner {
 
 		ACIcon ac = new ACIcon();
 		painel.add(ac, BorderLayout.CENTER);
+		Historico historico = new Historico("Histórico - Ar condicionado - " + area);
+
+		JButton botaoHistorico = new JButton("Histórico");
+
+		botaoHistorico.addActionListener(e -> historico.setVisible(true));
+
+		painel.add(botaoHistorico, BorderLayout.SOUTH);
 
 		janela.setContentPane(painel);
 		janela.setSize(300, 250);
@@ -52,6 +62,9 @@ public class AirConditioner {
 		while (true) {
 
 			Event evento = connection.receiveEvent();
+
+			AirConditioningMode modoAnterior = ac.getModo();
+			double temperaturaAnterior = ac.getTemperatura();
 
 			if (evento instanceof AreaTemperatureOrderEvent) {
 
@@ -76,6 +89,15 @@ public class AirConditioner {
 				ac.setModo(AirConditioningMode.Ventilação);
 			} else {
 				ac.setModo(AirConditioningMode.Desligado);
+			}
+
+			if (modoAnterior != ac.getModo()) {
+				historico.adicionarAcao("Modo: " + ac.getModo());
+			}
+
+			if (temperaturaAnterior != ac.getTemperatura()) {
+				historico.adicionarAcao("Temperatura alvo: "
+						+ ac.getTemperatura() + " °C");
 			}
 		}
 	}

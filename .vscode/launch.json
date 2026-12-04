@@ -48,6 +48,42 @@
             "request": "launch",
             "mainClass": "iscot.client.Light",
             "args": "localhost 1234 LivingRoom"
+        },
+
+        {
+            "type": "java",
+            "name": "TemperatureSensor",
+            "request": "launch",
+            "mainClass": "iscot.client.TemperatureSensor",
+            "args": "localhost 1234 LivingRoom"
+        },
+        {
+            "type": "java",
+            "name": "TemperatureDecider",
+            "request": "launch",
+            "mainClass": "iscot.client.TemperatureDecider",
+            "args": "localhost 1234 LivingRoom"
+        },
+        {
+            "type": "java",
+            "name": "HumiditySensor",
+            "request": "launch",
+            "mainClass": "iscot.client.HumiditySensor",
+            "args": "localhost 1234 LivingRoom"
+        },
+        {
+            "type": "java",
+            "name": "VentilationDecider",
+            "request": "launch",
+            "mainClass": "iscot.client.VentilationDecider",
+            "args": "localhost 1234 LivingRoom"
+        },
+        {
+            "type": "java",
+            "name": "AirConditioner",
+            "request": "launch",
+            "mainClass": "iscot.client.AirConditioner",
+            "args": "localhost 1234 LivingRoom"
         }
     ],
     "compounds": [
@@ -59,6 +95,16 @@
                 "Light 1",
                 "Light 2",
                 "Light 3"
+            ]
+        },
+        {
+            "name": "Teste do AC",
+            "configurations": [
+                "TemperatureSensor",
+                "TemperatureDecider",
+                "HumiditySensor",
+                "VentilationDecider",
+                "AirConditioner"
             ]
         }
     ]

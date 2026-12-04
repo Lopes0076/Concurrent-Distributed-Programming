@@ -21,7 +21,6 @@ public class Server {
 	private static int nextId = 1;
 	ServerSocket servidor = null;
 	private static final List<ClientHandler> clientes = new ArrayList<>();
-	private static final List<Topic> topicos = new ArrayList<>();
 
 	public static synchronized int generateId() {
 		return nextId++;
@@ -56,46 +55,10 @@ public class Server {
 	}
 
 	public static synchronized void removeClient(ClientHandler cliente) {
+
 		clientes.remove(cliente);
 
-		for (Topic topico : topicos) {
-			topico.removerSubscritor(cliente);
-		}
+		MessageBroker.removerSubscritor(cliente);
 	}
 
-	public static void encaminharEvento(Event evento)
-			throws IOException {
-
-		TopicType tipo;
-
-		if (evento instanceof SensorEvent) {
-			tipo = ((SensorEvent) evento).getTopicType();
-
-		} else if (evento instanceof HighLevelOrderEvent) {
-			tipo = ((HighLevelOrderEvent) evento).getTopicType();
-
-		} else {
-			return;
-		}
-
-		Topic topico = getTopic(evento.getArea(), tipo);
-
-		topico.publicar(evento);
-	}
-
-	public static synchronized Topic getTopic(Areas area, TopicType tipo) {
-
-		for (Topic topico : topicos) {
-			if (topico.getArea() == area && topico.getTipo() == tipo) {
-				return topico;
-			}
-		}
-
-		Topic novoTopico = new Topic(area, tipo);
-		topicos.add(novoTopico);
-
-		novoTopico.start();
-
-		return novoTopico;
-	}
 }
