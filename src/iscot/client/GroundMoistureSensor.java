@@ -1,14 +1,8 @@
 package iscot.client;
 
 import java.util.List;
-import iscot.enums.TopicType;
 import java.awt.BorderLayout;
-import java.io.ObjectOutputStream;
-import java.net.Socket;
-import java.net.Socket;
 import java.io.IOException;
-import java.io.ObjectOutputStream;
-import iscot.events.RegistrationEvent;
 import iscot.enums.Type;
 import javax.swing.JFrame;
 import javax.swing.JPanel;

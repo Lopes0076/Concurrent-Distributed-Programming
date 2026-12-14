@@ -1,7 +1,6 @@
 package iscot.server;
 
-import java.util.Queue;
-import java.util.LinkedList;
+
 import iscot.enums.TopicType;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -14,7 +13,7 @@ import iscot.enums.Areas;
 
 public class ClientHandler extends Thread {
 
-    private Socket cliente; // a ligação a este cliente
+    private Socket cliente;
     private int clientId;
     private ObjectOutputStream out;
     private ObjectInputStream in;
@@ -22,7 +21,7 @@ public class ClientHandler extends Thread {
     private Type tipo;
 
     public ClientHandler(Socket cliente) {
-        this.cliente = cliente; // recebe o socket do Server
+        this.cliente = cliente;
     }
 
     @Override
@@ -44,7 +43,7 @@ public class ClientHandler extends Thread {
             clientId = Server.generateId();
             out.writeObject(clientId);
             out.flush();
-            // dasdasdasd
+            
 
             System.out.println("Cliente registado!");
             System.out.println("ID do cliente: " + clientId);

@@ -2,10 +2,7 @@ package iscot.client;
 
 import java.util.List;
 import iscot.enums.TopicType;
-import java.net.Socket;
 import java.io.IOException;
-import java.io.ObjectOutputStream;
-import iscot.events.RegistrationEvent;
 import iscot.enums.Type;
 import java.awt.BorderLayout;
 

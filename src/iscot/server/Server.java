@@ -1,25 +1,15 @@
 package iscot.server;
 
-import iscot.enums.Areas;
-import iscot.enums.TopicType;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.List;
-import iscot.events.Event;
-import iscot.events.SensorEvent;
-import iscot.events.HighLevelOrderEvent;
-import iscot.enums.Type;
-import iscot.events.Event;
-import iscot.events.SensorEvent;
-import iscot.events.HighLevelOrderEvent;
-import iscot.enums.Type;
+
 
 public class Server {
 
 	private static int nextId = 1;
-	ServerSocket servidor = null;
 	private static final List<ClientHandler> clientes = new ArrayList<>();
 
 	public static synchronized int generateId() {
@@ -45,7 +35,7 @@ public class Server {
 				clientHandler.start();
 			}
 		} catch (IOException e) {
-			System.err.println("Erro no servidor" + e.getMessage());
+			System.err.println("Erro no servidor:" + e.getMessage());
 		}
 	}
 

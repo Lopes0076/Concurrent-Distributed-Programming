@@ -1,23 +1,15 @@
 package iscot.client;
 
 import java.util.List;
-import iscot.enums.TopicType;
-import iscot.events.HumiditySensorEvent;
 import iscot.events.LightSensorEvent;
-import java.net.Socket;
 import java.io.IOException;
-import java.io.ObjectOutputStream;
-import iscot.events.RegistrationEvent;
 import iscot.enums.Type;
 import java.awt.BorderLayout;
-import java.io.IOException;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import iscot.client.gui.LightIcon;
 import iscot.client.gui.SensorControl;
 import iscot.enums.Areas;
-import iscot.enums.Type;
+
 
 public class LightSensor {
 

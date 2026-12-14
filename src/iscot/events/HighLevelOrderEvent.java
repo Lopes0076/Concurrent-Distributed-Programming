@@ -2,7 +2,6 @@ package iscot.events;
 
 import iscot.enums.TopicType;
 import iscot.enums.Areas;
-import iscot.enums.TopicType;
 
 public abstract class HighLevelOrderEvent extends Event {
 

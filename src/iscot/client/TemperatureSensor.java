@@ -1,16 +1,11 @@
 package iscot.client;
 
 import java.util.List;
-import iscot.enums.TopicType;
-import java.net.Socket;
 import java.io.IOException;
-import java.io.ObjectOutputStream;
-import iscot.events.RegistrationEvent;
 import iscot.enums.Type;
 import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-
 import iscot.client.gui.SensorControl;
 import iscot.enums.Areas;
 import iscot.events.TemperatureSensorEvent;

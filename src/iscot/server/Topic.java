@@ -5,7 +5,6 @@ import java.util.LinkedList;
 import java.util.ArrayList;
 import java.util.List;
 import iscot.events.Event;
-import java.io.IOException;
 import iscot.enums.Areas;
 import iscot.enums.TopicType;
 
